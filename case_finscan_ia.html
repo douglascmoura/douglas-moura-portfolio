@@ -169,9 +169,17 @@
       display: inline-block;
     }
 
-    .video-window-dots span:nth-child(1) { background: #FF5F56; }
-    .video-window-dots span:nth-child(2) { background: #FFBD2E; }
-    .video-window-dots span:nth-child(3) { background: #27C93F; }
+    .video-window-dots span:nth-child(1) {
+      background: #FF5F56;
+    }
+
+    .video-window-dots span:nth-child(2) {
+      background: #FFBD2E;
+    }
+
+    .video-window-dots span:nth-child(3) {
+      background: #27C93F;
+    }
 
     .video-window-title {
       font-family: 'Courier New', monospace;
@@ -476,10 +484,71 @@
     }
 
     .case-cta-btn--secondary:hover {
-      border-color: #D7B56D;
+      border-color: rgba(215, 181, 109, 0.35);
       color: #D7B56D;
       background: rgba(215, 181, 109, 0.06);
-      box-shadow: 0 0 20px rgba(215, 181, 109, 0.2);
+      box-shadow: 0 0 24px rgba(215, 181, 109, 0.18);
+    }
+
+    /* Premium Border Beam & Clean Directional Arrow Hover (from sites-ideias/componentes) */
+    @property --cta-beam-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    .case-cta-btn--secondary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: conic-gradient(from var(--cta-beam-angle),
+          transparent 0deg,
+          transparent 275deg,
+          rgba(215, 181, 109, 0.25) 310deg,
+          #F5E1A4 346deg,
+          #D7B56D 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .case-cta-btn--secondary:hover::after {
+      opacity: 1;
+      animation: ctaBorderBeamSpin 2.2s linear infinite;
+    }
+
+    @keyframes ctaBorderBeamSpin {
+      to {
+        --cta-beam-angle: 360deg;
+      }
+    }
+
+    .case-cta-btn--secondary .cta-back-icon {
+      transition:
+        transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.35s ease;
+      will-change: transform;
+    }
+
+    .case-cta-btn--secondary:hover .cta-back-icon {
+      transform: translateX(-4px);
+      filter: drop-shadow(0 0 6px rgba(215, 181, 109, 0.5));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .case-cta-btn--secondary:hover::after {
+        animation: none !important;
+      }
+
+      .case-cta-btn--secondary .cta-back-icon {
+        transition: none !important;
+      }
     }
 
     /* =========================================================================
@@ -838,321 +907,325 @@
           style="margin: 3rem 0; padding: 14px; background: rgba(10, 20, 42, 0.5); border: 1px solid rgba(215, 181, 109, 0.22); border-radius: 12px;">
           <div class="svg-scroll-container">
             <svg class="svg-architecture-canvas" viewBox="0 0 940 690" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="svg-card-bg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0E1B38" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#070E1E" stop-opacity="0.95" />
-              </linearGradient>
-              <linearGradient id="svg-gold-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#F3E5AB" />
-                <stop offset="50%" stop-color="#D7B56D" />
-                <stop offset="100%" stop-color="#997A35" />
-              </linearGradient>
-              <filter id="card-glow" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="rgba(0,0,0,0.6)" />
-              </filter>
-            </defs>
+              <defs>
+                <linearGradient id="svg-card-bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0E1B38" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#070E1E" stop-opacity="0.95" />
+                </linearGradient>
+                <linearGradient id="svg-gold-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F3E5AB" />
+                  <stop offset="50%" stop-color="#D7B56D" />
+                  <stop offset="100%" stop-color="#997A35" />
+                </linearGradient>
+                <filter id="card-glow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="rgba(0,0,0,0.6)" />
+                </filter>
+              </defs>
 
-            <!-- Outer Canvas Frame & Window Header -->
-            <rect x="1" y="1" width="938" height="688" rx="10" fill="#060C1A" stroke="rgba(215, 181, 109, 0.25)"
-              stroke-width="1" />
-            <line x1="1" y1="46" x2="939" y2="46" stroke="rgba(215, 181, 109, 0.15)" stroke-width="1" />
+              <!-- Outer Canvas Frame & Window Header -->
+              <rect x="1" y="1" width="938" height="688" rx="10" fill="#060C1A" stroke="rgba(215, 181, 109, 0.25)"
+                stroke-width="1" />
+              <line x1="1" y1="46" x2="939" y2="46" stroke="rgba(215, 181, 109, 0.15)" stroke-width="1" />
 
-            <!-- Window Header Controls -->
-            <circle cx="24" cy="23" r="5" fill="#FF5F56" />
-            <circle cx="40" cy="23" r="5" fill="#FFBD2E" />
-            <circle cx="56" cy="23" r="5" fill="#27C93F" />
+              <!-- Window Header Controls -->
+              <circle cx="24" cy="23" r="5" fill="#FF5F56" />
+              <circle cx="40" cy="23" r="5" fill="#FFBD2E" />
+              <circle cx="56" cy="23" r="5" fill="#27C93F" />
 
-            <!-- Canvas Title -->
-            <text x="78" y="27" fill="#D7B56D" font-family="'Courier New', monospace" font-size="11.5"
-              font-weight="bold" letter-spacing="1">ARQUITETURA DO SISTEMA</text>
+              <!-- Canvas Title -->
+              <text x="78" y="27" fill="#D7B56D" font-family="'Courier New', monospace" font-size="11.5"
+                font-weight="bold" letter-spacing="1">ARQUITETURA DO SISTEMA</text>
 
-            <!-- Top Right Status Badge (Localhost Environment) -->
-            <rect x="687" y="11" width="228" height="24" rx="12" fill="rgba(34, 197, 94, 0.12)"
-              stroke="rgba(34, 197, 94, 0.4)" stroke-width="1" />
-            <circle cx="710" cy="23" r="3.5" fill="#22C55E" />
-            <text x="720" y="26.5" fill="#4ADE80" font-family="'Inter', sans-serif" font-size="9.5" font-weight="600"
-              letter-spacing="0.5">LABORATÓRIO LOCAL FULL-STACK</text>
+              <!-- Top Right Status Badge (Localhost Environment) -->
+              <rect x="687" y="11" width="228" height="24" rx="12" fill="rgba(34, 197, 94, 0.12)"
+                stroke="rgba(34, 197, 94, 0.4)" stroke-width="1" />
+              <circle cx="710" cy="23" r="3.5" fill="#22C55E" />
+              <text x="720" y="26.5" fill="#4ADE80" font-family="'Inter', sans-serif" font-size="9.5" font-weight="600"
+                letter-spacing="0.5">LABORATÓRIO LOCAL FULL-STACK</text>
 
-            <!-- Layer 01: Client-Side SPA Tier (Pure Web Standards) -->
-            <g transform="translate(25, 68)">
-              <rect width="250" height="552" rx="8" fill="url(#svg-card-bg)" stroke="rgba(56, 189, 248, 0.45)"
-                stroke-width="1.2" filter="url(#card-glow)" />
+              <!-- Layer 01: Client-Side SPA Tier (Pure Web Standards) -->
+              <g transform="translate(25, 68)">
+                <rect width="250" height="552" rx="8" fill="url(#svg-card-bg)" stroke="rgba(56, 189, 248, 0.45)"
+                  stroke-width="1.2" filter="url(#card-glow)" />
 
-              <!-- Card 01 Header -->
-              <rect x="16" y="16" width="38" height="38" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38BDF8"
-                stroke-width="1.2" />
-              <!-- Browser Window Vector Wireframe -->
-              <rect x="23" y="25" width="24" height="20" rx="3" fill="rgba(56, 189, 248, 0.08)" stroke="#38BDF8"
-                stroke-width="1.2" />
-              <line x1="23" y1="31" x2="47" y2="31" stroke="#38BDF8" stroke-width="1" />
-              <circle cx="26.5" cy="28" r="0.9" fill="#38BDF8" />
-              <circle cx="29.5" cy="28" r="0.9" fill="#38BDF8" />
-              <circle cx="32.5" cy="28" r="0.9" fill="#38BDF8" />
-              <rect x="26.5" y="34" width="7" height="7.5" rx="1" fill="rgba(56, 189, 248, 0.3)" />
-              <line x1="36.5" y1="36" x2="43.5" y2="36" stroke="#38BDF8" stroke-width="1" />
-              <line x1="36.5" y1="39" x2="41.5" y2="39" stroke="#38BDF8" stroke-width="1" />
+                <!-- Card 01 Header -->
+                <rect x="16" y="16" width="38" height="38" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38BDF8"
+                  stroke-width="1.2" />
+                <!-- Browser Window Vector Wireframe -->
+                <rect x="23" y="25" width="24" height="20" rx="3" fill="rgba(56, 189, 248, 0.08)" stroke="#38BDF8"
+                  stroke-width="1.2" />
+                <line x1="23" y1="31" x2="47" y2="31" stroke="#38BDF8" stroke-width="1" />
+                <circle cx="26.5" cy="28" r="0.9" fill="#38BDF8" />
+                <circle cx="29.5" cy="28" r="0.9" fill="#38BDF8" />
+                <circle cx="32.5" cy="28" r="0.9" fill="#38BDF8" />
+                <rect x="26.5" y="34" width="7" height="7.5" rx="1" fill="rgba(56, 189, 248, 0.3)" />
+                <line x1="36.5" y1="36" x2="43.5" y2="36" stroke="#38BDF8" stroke-width="1" />
+                <line x1="36.5" y1="39" x2="41.5" y2="39" stroke="#38BDF8" stroke-width="1" />
 
-              <text x="64" y="28" fill="#38BDF8" font-family="'Courier New', monospace" font-size="9.5"
-                font-weight="bold" letter-spacing="1">CAMADA 01 • CLIENT TIER</text>
-              <text x="64" y="48" fill="#F8F9FA" font-family="'Playfair Display', serif" font-size="16.5"
-                font-weight="bold">Frontend SPA</text>
-              <text x="16" y="74" fill="rgba(248, 249, 250, 0.6)" font-family="'Inter', sans-serif"
-                font-size="11.5">Pure Vanilla Web Standards</text>
-              <line x1="16" y1="88" x2="234" y2="88" stroke="rgba(56, 189, 248, 0.2)" stroke-width="1" />
+                <text x="64" y="28" fill="#38BDF8" font-family="'Courier New', monospace" font-size="9.5"
+                  font-weight="bold" letter-spacing="1">CAMADA 01 • CLIENT TIER</text>
+                <text x="64" y="48" fill="#F8F9FA" font-family="'Playfair Display', serif" font-size="16.5"
+                  font-weight="bold">Frontend SPA</text>
+                <text x="16" y="74" fill="rgba(248, 249, 250, 0.6)" font-family="'Inter', sans-serif"
+                  font-size="11.5">Pure Vanilla Web Standards</text>
+                <line x1="16" y1="88" x2="234" y2="88" stroke="rgba(56, 189, 248, 0.2)" stroke-width="1" />
 
-              <!-- Feature Set (Aligned Grid) -->
-              <g font-family="'Inter', sans-serif">
-                <!-- Item 1 (Canvas Y=192) -->
-                <circle cx="24" cy="124" r="3.5" fill="#38BDF8" />
-                <text x="36" y="128" fill="#F8F9FA" font-size="12.5" font-weight="600">UI Dark Glassmorphism</text>
-                <text x="36" y="145" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Estética moderna sem
-                  frameworks</text>
+                <!-- Feature Set (Aligned Grid) -->
+                <g font-family="'Inter', sans-serif">
+                  <!-- Item 1 (Canvas Y=192) -->
+                  <circle cx="24" cy="124" r="3.5" fill="#38BDF8" />
+                  <text x="36" y="128" fill="#F8F9FA" font-size="12.5" font-weight="600">UI Dark Glassmorphism</text>
+                  <text x="36" y="145" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Estética moderna sem
+                    frameworks</text>
 
-                <!-- Item 2 (Canvas Y=256) -->
-                <circle cx="24" cy="188" r="3.5" fill="#38BDF8" />
-                <text x="36" y="192" fill="#F8F9FA" font-size="12.5" font-weight="600">Dashboard Regra 50-30-20</text>
-                <text x="36" y="209" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Gráficos de barras e
-                  métricas</text>
+                  <!-- Item 2 (Canvas Y=256) -->
+                  <circle cx="24" cy="188" r="3.5" fill="#38BDF8" />
+                  <text x="36" y="192" fill="#F8F9FA" font-size="12.5" font-weight="600">Dashboard Regra 50-30-20</text>
+                  <text x="36" y="209" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Gráficos de barras e
+                    métricas</text>
 
-                <!-- Item 3 (Canvas Y=320) -->
-                <circle cx="24" cy="252" r="3.5" fill="#38BDF8" />
-                <text x="36" y="256" fill="#F8F9FA" font-size="12.5" font-weight="600">Parser Markdown Nativo</text>
-                <text x="36" y="273" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Formatação segura sem libs
-                  externas</text>
+                  <!-- Item 3 (Canvas Y=320) -->
+                  <circle cx="24" cy="252" r="3.5" fill="#38BDF8" />
+                  <text x="36" y="256" fill="#F8F9FA" font-size="12.5" font-weight="600">Parser Markdown Nativo</text>
+                  <text x="36" y="273" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Formatação segura sem libs
+                    externas</text>
 
-                <!-- Item 4 (Canvas Y=384) -->
-                <circle cx="24" cy="316" r="3.5" fill="#38BDF8" />
-                <text x="36" y="320" fill="#F8F9FA" font-size="12.5" font-weight="600">Chave em LocalStorage</text>
-                <text x="36" y="337" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Total isolamento no
-                  navegador</text>
+                  <!-- Item 4 (Canvas Y=384) -->
+                  <circle cx="24" cy="316" r="3.5" fill="#38BDF8" />
+                  <text x="36" y="320" fill="#F8F9FA" font-size="12.5" font-weight="600">Chave em LocalStorage</text>
+                  <text x="36" y="337" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Total isolamento no
+                    navegador</text>
 
-                <!-- Item 5 (Canvas Y=448) -->
-                <circle cx="24" cy="380" r="3.5" fill="#38BDF8" />
-                <text x="36" y="384" fill="#F8F9FA" font-size="12.5" font-weight="600">Pipeline Fetch Assíncrono</text>
-                <text x="36" y="401" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Comunicação REST em JSON
-                  puro</text>
+                  <!-- Item 5 (Canvas Y=448) -->
+                  <circle cx="24" cy="380" r="3.5" fill="#38BDF8" />
+                  <text x="36" y="384" fill="#F8F9FA" font-size="12.5" font-weight="600">Pipeline Fetch
+                    Assíncrono</text>
+                  <text x="36" y="401" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Comunicação REST em JSON
+                    puro</text>
 
-                <!-- Item 6 (Canvas Y=512) -->
-                <circle cx="24" cy="444" r="3.5" fill="#38BDF8" />
-                <text x="36" y="448" fill="#F8F9FA" font-size="12.5" font-weight="600">Renderização em ~12ms</text>
-                <text x="36" y="465" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Alta performance e zero
-                  overhead</text>
+                  <!-- Item 6 (Canvas Y=512) -->
+                  <circle cx="24" cy="444" r="3.5" fill="#38BDF8" />
+                  <text x="36" y="448" fill="#F8F9FA" font-size="12.5" font-weight="600">Renderização em ~12ms</text>
+                  <text x="36" y="465" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Alta performance e zero
+                    overhead</text>
+                </g>
+
+                <!-- Card 01 Port Badge -->
+                <rect x="16" y="506" width="218" height="30" rx="6" fill="rgba(56, 189, 248, 0.08)"
+                  stroke="rgba(56, 189, 248, 0.3)" stroke-width="1" />
+                <text x="125" y="525" fill="#38BDF8" font-family="'Courier New', monospace" font-size="10"
+                  font-weight="bold" text-anchor="middle">SPA PORT: 5500 / 8000</text>
               </g>
 
-              <!-- Card 01 Port Badge -->
-              <rect x="16" y="506" width="218" height="30" rx="6" fill="rgba(56, 189, 248, 0.08)"
-                stroke="rgba(56, 189, 248, 0.3)" stroke-width="1" />
-              <text x="125" y="525" fill="#38BDF8" font-family="'Courier New', monospace" font-size="10"
-                font-weight="bold" text-anchor="middle">SPA PORT: 5500 / 8000</text>
-            </g>
+              <!-- Connectors: Client Tier ⇄ Core Engine -->
+              <g transform="translate(275, 0)">
+                <!-- Route 01: POST /chat -->
+                <rect x="3" y="206" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(215, 181, 109, 0.5)"
+                  stroke-width="1" />
+                <text x="35" y="218.5" fill="#D7B56D" font-family="'Courier New', monospace" font-size="8.5"
+                  font-weight="bold" text-anchor="middle">POST /chat</text>
+                <line x1="2" y1="230" x2="58" y2="230" stroke="#D7B56D" stroke-width="1.8" stroke-dasharray="3,2" />
+                <polygon points="56,225 68,230 56,235" fill="#D7B56D" />
 
-            <!-- Connectors: Client Tier ⇄ Core Engine -->
-            <g transform="translate(275, 0)">
-              <!-- Route 01: POST /chat -->
-              <rect x="3" y="206" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(215, 181, 109, 0.5)"
-                stroke-width="1" />
-              <text x="35" y="218.5" fill="#D7B56D" font-family="'Courier New', monospace" font-size="8.5"
-                font-weight="bold" text-anchor="middle">POST /chat</text>
-              <line x1="2" y1="230" x2="58" y2="230" stroke="#D7B56D" stroke-width="1.8" stroke-dasharray="3,2" />
-              <polygon points="56,225 68,230 56,235" fill="#D7B56D" />
+                <!-- Route 02: GET /metrics -->
+                <rect x="3" y="334" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(56, 189, 248, 0.5)"
+                  stroke-width="1" />
+                <text x="35" y="346.5" fill="#38BDF8" font-family="'Courier New', monospace" font-size="8.5"
+                  font-weight="bold" text-anchor="middle">GET /metrics</text>
+                <line x1="68" y1="358" x2="12" y2="358" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="3,2" />
+                <polygon points="14,353 2,358 14,363" fill="#38BDF8" />
 
-              <!-- Route 02: GET /metrics -->
-              <rect x="3" y="334" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(56, 189, 248, 0.5)"
-                stroke-width="1" />
-              <text x="35" y="346.5" fill="#38BDF8" font-family="'Courier New', monospace" font-size="8.5"
-                font-weight="bold" text-anchor="middle">GET /metrics</text>
-              <line x1="68" y1="358" x2="12" y2="358" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="3,2" />
-              <polygon points="14,353 2,358 14,363" fill="#38BDF8" />
-
-              <!-- Route 03: 200 OK JSON -->
-              <rect x="3" y="462" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(129, 199, 132, 0.5)"
-                stroke-width="1" />
-              <text x="35" y="474.5" fill="#81C784" font-family="'Courier New', monospace" font-size="8.5"
-                font-weight="bold" text-anchor="middle">200 OK JSON</text>
-              <line x1="68" y1="486" x2="12" y2="486" stroke="#81C784" stroke-width="1.8" stroke-dasharray="3,2" />
-              <polygon points="14,481 2,486 14,491" fill="#81C784" />
-            </g>
-
-            <!-- Layer 02: Core Engine Tier (FastAPI Backend) -->
-            <g transform="translate(345, 58)">
-              <rect width="250" height="562" rx="8" fill="url(#svg-card-bg)" stroke="url(#svg-gold-grad)"
-                stroke-width="2" filter="url(#card-glow)" />
-
-              <!-- Card 02 Header -->
-              <rect x="16" y="16" width="38" height="38" rx="8" fill="rgba(215, 181, 109, 0.15)" stroke="#D7B56D"
-                stroke-width="1.2" />
-              <!-- ASGI Server Rack Vector Illustration -->
-              <rect x="23" y="25" width="24" height="9" rx="2" fill="rgba(215, 181, 109, 0.08)" stroke="#D7B56D"
-                stroke-width="1.2" />
-              <circle cx="42" cy="29.5" r="1.3" fill="#D7B56D" />
-              <line x1="26" y1="29.5" x2="37" y2="29.5" stroke="#D7B56D" stroke-width="1" stroke-dasharray="2,1.5" />
-              <rect x="23" y="36" width="24" height="9" rx="2" fill="rgba(215, 181, 109, 0.08)" stroke="#D7B56D"
-                stroke-width="1.2" />
-              <circle cx="42" cy="40.5" r="1.3" fill="#D7B56D" />
-              <line x1="26" y1="40.5" x2="37" y2="40.5" stroke="#D7B56D" stroke-width="1" stroke-dasharray="2,1.5" />
-
-              <text x="64" y="28" fill="#D7B56D" font-family="'Courier New', monospace" font-size="9.5"
-                font-weight="bold" letter-spacing="1">CAMADA 02 • CORE ENGINE</text>
-              <text x="64" y="48" fill="#F8F9FA" font-family="'Playfair Display', serif" font-size="16.5"
-                font-weight="bold">FastAPI Backend</text>
-              <text x="16" y="74" fill="rgba(248, 249, 250, 0.6)" font-family="'Inter', sans-serif"
-                font-size="11.5">Python 3.10+ ASGI Uvicorn</text>
-              <line x1="16" y1="88" x2="234" y2="88" stroke="rgba(215, 181, 109, 0.25)" stroke-width="1" />
-
-              <!-- Feature Set (Aligned Grid) -->
-              <g font-family="'Inter', sans-serif">
-                <!-- Item 1 (Canvas Y=192) -->
-                <circle cx="24" cy="134" r="3.5" fill="#D7B56D" />
-                <text x="36" y="138" fill="#F8F9FA" font-size="12.5" font-weight="600">Concorrência AsyncIO</text>
-                <text x="36" y="155" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Processamento
-                  não-bloqueante</text>
-
-                <!-- Item 2 (Canvas Y=256) -->
-                <circle cx="24" cy="198" r="3.5" fill="#D7B56D" />
-                <text x="36" y="202" fill="#F8F9FA" font-size="12.5" font-weight="600">Ingestão com Pandas</text>
-                <text x="36" y="219" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Consolidação tabular em
-                  memória</text>
-
-                <!-- Item 3 (Canvas Y=320) -->
-                <circle cx="24" cy="262" r="3.5" fill="#D7B56D" />
-                <text x="36" y="266" fill="#F8F9FA" font-size="12.5" font-weight="600">Formatador Numérico PT-BR</text>
-                <text x="36" y="283" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Padrão R$ 4.150,00 e 83,0%</text>
-
-                <!-- Item 4 (Canvas Y=384) -->
-                <circle cx="24" cy="326" r="3.5" fill="#D7B56D" />
-                <text x="36" y="330" fill="#F8F9FA" font-size="12.5" font-weight="600">Descoberta Dinâmica REST</text>
-                <text x="36" y="347" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Prevenção ativa de erros
-                  404</text>
-
-                <!-- Item 5 (Canvas Y=448) -->
-                <circle cx="24" cy="390" r="3.5" fill="#D7B56D" />
-                <text x="36" y="394" fill="#F8F9FA" font-size="12.5" font-weight="600">Reserva de Emergência</text>
-                <text x="36" y="411" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Cálculo de meses de
-                  cobertura</text>
-
-                <!-- Item 6 (Canvas Y=512) -->
-                <circle cx="24" cy="454" r="3.5" fill="#D7B56D" />
-                <text x="36" y="458" fill="#F8F9FA" font-size="12.5" font-weight="600">Homologação Pytest (5/5)</text>
-                <text x="36" y="475" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Testes automatizados de
-                  precisão</text>
+                <!-- Route 03: 200 OK JSON -->
+                <rect x="3" y="462" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(129, 199, 132, 0.5)"
+                  stroke-width="1" />
+                <text x="35" y="474.5" fill="#81C784" font-family="'Courier New', monospace" font-size="8.5"
+                  font-weight="bold" text-anchor="middle">200 OK JSON</text>
+                <line x1="68" y1="486" x2="12" y2="486" stroke="#81C784" stroke-width="1.8" stroke-dasharray="3,2" />
+                <polygon points="14,481 2,486 14,491" fill="#81C784" />
               </g>
 
-              <!-- Card 02 Server Endpoint Badge -->
-              <rect x="16" y="516" width="218" height="30" rx="6" fill="rgba(215, 181, 109, 0.15)"
-                stroke="rgba(215, 181, 109, 0.4)" stroke-width="1" />
-              <text x="125" y="535" fill="#D7B56D" font-family="'Courier New', monospace" font-size="10"
-                font-weight="bold" text-anchor="middle">ASGI SERVER: 127.0.0.1:8000</text>
-            </g>
+              <!-- Layer 02: Core Engine Tier (FastAPI Backend) -->
+              <g transform="translate(345, 58)">
+                <rect width="250" height="562" rx="8" fill="url(#svg-card-bg)" stroke="url(#svg-gold-grad)"
+                  stroke-width="2" filter="url(#card-glow)" />
 
-            <!-- Connectors: Core Engine ⇄ AI Cloud Tier -->
-            <g transform="translate(595, 0)">
-              <!-- Route 01: generate -->
-              <rect x="3" y="206" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(192, 132, 252, 0.5)"
-                stroke-width="1" />
-              <text x="35" y="218.5" fill="#C084FC" font-family="'Courier New', monospace" font-size="8.5"
-                font-weight="bold" text-anchor="middle">generate</text>
-              <line x1="2" y1="230" x2="58" y2="230" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="3,2" />
-              <polygon points="56,225 68,230 56,235" fill="#C084FC" />
+                <!-- Card 02 Header -->
+                <rect x="16" y="16" width="38" height="38" rx="8" fill="rgba(215, 181, 109, 0.15)" stroke="#D7B56D"
+                  stroke-width="1.2" />
+                <!-- ASGI Server Rack Vector Illustration -->
+                <rect x="23" y="25" width="24" height="9" rx="2" fill="rgba(215, 181, 109, 0.08)" stroke="#D7B56D"
+                  stroke-width="1.2" />
+                <circle cx="42" cy="29.5" r="1.3" fill="#D7B56D" />
+                <line x1="26" y1="29.5" x2="37" y2="29.5" stroke="#D7B56D" stroke-width="1" stroke-dasharray="2,1.5" />
+                <rect x="23" y="36" width="24" height="9" rx="2" fill="rgba(215, 181, 109, 0.08)" stroke="#D7B56D"
+                  stroke-width="1.2" />
+                <circle cx="42" cy="40.5" r="1.3" fill="#D7B56D" />
+                <line x1="26" y1="40.5" x2="37" y2="40.5" stroke="#D7B56D" stroke-width="1" stroke-dasharray="2,1.5" />
 
-              <!-- Route 02: /models -->
-              <rect x="3" y="334" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(215, 181, 109, 0.5)"
-                stroke-width="1" />
-              <text x="35" y="346.5" fill="#D7B56D" font-family="'Courier New', monospace" font-size="8.5"
-                font-weight="bold" text-anchor="middle">/models</text>
-              <line x1="68" y1="358" x2="12" y2="358" stroke="#D7B56D" stroke-width="1.8" stroke-dasharray="3,2" />
-              <polygon points="14,353 2,358 14,363" fill="#D7B56D" />
+                <text x="64" y="28" fill="#D7B56D" font-family="'Courier New', monospace" font-size="9.5"
+                  font-weight="bold" letter-spacing="1">CAMADA 02 • CORE ENGINE</text>
+                <text x="64" y="48" fill="#F8F9FA" font-family="'Playfair Display', serif" font-size="16.5"
+                  font-weight="bold">FastAPI Backend</text>
+                <text x="16" y="74" fill="rgba(248, 249, 250, 0.6)" font-family="'Inter', sans-serif"
+                  font-size="11.5">Python 3.10+ ASGI Uvicorn</text>
+                <line x1="16" y1="88" x2="234" y2="88" stroke="rgba(215, 181, 109, 0.25)" stroke-width="1" />
 
-              <!-- Route 03: guardrails -->
-              <rect x="3" y="462" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(255, 183, 77, 0.5)"
-                stroke-width="1" />
-              <text x="35" y="474.5" fill="#FFB74D" font-family="'Courier New', monospace" font-size="8.5"
-                font-weight="bold" text-anchor="middle">guardrails</text>
-              <line x1="2" y1="486" x2="58" y2="486" stroke="#FFB74D" stroke-width="1.8" stroke-dasharray="3,2" />
-              <polygon points="56,481 68,486 56,491" fill="#FFB74D" />
-            </g>
+                <!-- Feature Set (Aligned Grid) -->
+                <g font-family="'Inter', sans-serif">
+                  <!-- Item 1 (Canvas Y=192) -->
+                  <circle cx="24" cy="134" r="3.5" fill="#D7B56D" />
+                  <text x="36" y="138" fill="#F8F9FA" font-size="12.5" font-weight="600">Concorrência AsyncIO</text>
+                  <text x="36" y="155" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Processamento
+                    não-bloqueante</text>
 
-            <!-- Layer 03: AI Cloud Cognitive Tier (Google Gemini) -->
-            <g transform="translate(665, 68)">
-              <rect width="250" height="552" rx="8" fill="url(#svg-card-bg)" stroke="rgba(192, 132, 252, 0.45)"
-                stroke-width="1.2" filter="url(#card-glow)" />
+                  <!-- Item 2 (Canvas Y=256) -->
+                  <circle cx="24" cy="198" r="3.5" fill="#D7B56D" />
+                  <text x="36" y="202" fill="#F8F9FA" font-size="12.5" font-weight="600">Ingestão com Pandas</text>
+                  <text x="36" y="219" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Consolidação tabular em
+                    memória</text>
 
-              <!-- Card 03 Header -->
-              <rect x="16" y="16" width="38" height="38" rx="8" fill="rgba(192, 132, 252, 0.12)" stroke="#C084FC"
-                stroke-width="1.2" />
-              <!-- Gemini Sparkle Vector Icon -->
-              <path
-                d="M 35 23.5 C 35 30 30 35 23.5 35 C 30 35 35 40 35 46.5 C 35 40 40 35 46.5 35 C 40 35 35 30 35 23.5 Z"
-                fill="#C084FC" />
-              <path d="M 44 22 C 44 24 42 26 40 26 C 42 26 44 28 44 30 C 44 28 46 26 48 26 C 46 26 44 24 44 22 Z"
-                fill="rgba(192, 132, 252, 0.6)" />
+                  <!-- Item 3 (Canvas Y=320) -->
+                  <circle cx="24" cy="262" r="3.5" fill="#D7B56D" />
+                  <text x="36" y="266" fill="#F8F9FA" font-size="12.5" font-weight="600">Formatador Numérico
+                    PT-BR</text>
+                  <text x="36" y="283" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Padrão R$ 4.150,00 e
+                    83,0%</text>
 
-              <text x="64" y="28" fill="#C084FC" font-family="'Courier New', monospace" font-size="9.5"
-                font-weight="bold" letter-spacing="1">CAMADA 03 • AI CLOUD</text>
-              <text x="64" y="48" fill="#F8F9FA" font-family="'Playfair Display', serif" font-size="16.5"
-                font-weight="bold">Google Gemini</text>
-              <text x="16" y="74" fill="rgba(248, 249, 250, 0.6)" font-family="'Inter', sans-serif"
-                font-size="11.5">Flash REST API de Baixa Latência</text>
-              <line x1="16" y1="88" x2="234" y2="88" stroke="rgba(192, 132, 252, 0.2)" stroke-width="1" />
+                  <!-- Item 4 (Canvas Y=384) -->
+                  <circle cx="24" cy="326" r="3.5" fill="#D7B56D" />
+                  <text x="36" y="330" fill="#F8F9FA" font-size="12.5" font-weight="600">Descoberta Dinâmica REST</text>
+                  <text x="36" y="347" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Prevenção ativa de erros
+                    404</text>
 
-              <!-- Feature Set (Aligned Grid) -->
-              <g font-family="'Inter', sans-serif">
-                <!-- Item 1 (Canvas Y=192) -->
-                <circle cx="24" cy="124" r="3.5" fill="#C084FC" />
-                <text x="36" y="128" fill="#F8F9FA" font-size="12.5" font-weight="600">Injeção Contextual
-                  50-30-20</text>
-                <text x="36" y="145" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Métricas estruturadas no
-                  prompt</text>
+                  <!-- Item 5 (Canvas Y=448) -->
+                  <circle cx="24" cy="390" r="3.5" fill="#D7B56D" />
+                  <text x="36" y="394" fill="#F8F9FA" font-size="12.5" font-weight="600">Reserva de Emergência</text>
+                  <text x="36" y="411" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Cálculo de meses de
+                    cobertura</text>
 
-                <!-- Item 2 (Canvas Y=256) -->
-                <circle cx="24" cy="188" r="3.5" fill="#81C784" />
-                <text x="36" y="192" fill="#81C784" font-size="12.5" font-weight="600">Guardrails CVM &amp; ANBIMA
-                  🛡️</text>
-                <text x="36" y="209" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Bloqueio de recomendação de
-                  ativos</text>
+                  <!-- Item 6 (Canvas Y=512) -->
+                  <circle cx="24" cy="454" r="3.5" fill="#D7B56D" />
+                  <text x="36" y="458" fill="#F8F9FA" font-size="12.5" font-weight="600">Homologação Pytest (5/5)</text>
+                  <text x="36" y="475" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Testes automatizados de
+                    precisão</text>
+                </g>
 
-                <!-- Item 3 (Canvas Y=320) -->
-                <circle cx="24" cy="252" r="3.5" fill="#C084FC" />
-                <text x="36" y="256" fill="#F8F9FA" font-size="12.5" font-weight="600">Recusa Categórica Didática</text>
-                <text x="36" y="273" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Foco em organização
-                  orçamentária</text>
-
-                <!-- Item 4 (Canvas Y=384) -->
-                <circle cx="24" cy="316" r="3.5" fill="#FFB74D" />
-                <text x="36" y="320" fill="#FFB74D" font-size="12.5" font-weight="600">Safety Card &amp;
-                  Disclaimer</text>
-                <text x="36" y="337" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Aviso fiduciário
-                  regulatório</text>
-
-                <!-- Item 5 (Canvas Y=448) -->
-                <circle cx="24" cy="380" r="3.5" fill="#C084FC" />
-                <text x="36" y="384" fill="#F8F9FA" font-size="12.5" font-weight="600">Respostas Formatadas</text>
-                <text x="36" y="401" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Markdown limpo e legível</text>
-
-                <!-- Item 6 (Canvas Y=512) -->
-                <circle cx="24" cy="444" r="3.5" fill="#C084FC" />
-                <text x="36" y="448" fill="#F8F9FA" font-size="12.5" font-weight="600">Privacidade &amp;
-                  Stateless</text>
-                <text x="36" y="465" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Zero retenção de dados
-                  sensíveis</text>
+                <!-- Card 02 Server Endpoint Badge -->
+                <rect x="16" y="516" width="218" height="30" rx="6" fill="rgba(215, 181, 109, 0.15)"
+                  stroke="rgba(215, 181, 109, 0.4)" stroke-width="1" />
+                <text x="125" y="535" fill="#D7B56D" font-family="'Courier New', monospace" font-size="10"
+                  font-weight="bold" text-anchor="middle">ASGI SERVER: 127.0.0.1:8000</text>
               </g>
 
-              <!-- Card 03 Model Badge -->
-              <rect x="16" y="506" width="218" height="30" rx="6" fill="rgba(192, 132, 252, 0.08)"
-                stroke="rgba(192, 132, 252, 0.3)" stroke-width="1" />
-              <text x="125" y="525" fill="#C084FC" font-family="'Courier New', monospace" font-size="10"
-                font-weight="bold" text-anchor="middle">API: GEMINI 2.0 FLASH</text>
-            </g>
+              <!-- Connectors: Core Engine ⇄ AI Cloud Tier -->
+              <g transform="translate(595, 0)">
+                <!-- Route 01: generate -->
+                <rect x="3" y="206" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(192, 132, 252, 0.5)"
+                  stroke-width="1" />
+                <text x="35" y="218.5" fill="#C084FC" font-family="'Courier New', monospace" font-size="8.5"
+                  font-weight="bold" text-anchor="middle">generate</text>
+                <line x1="2" y1="230" x2="58" y2="230" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="3,2" />
+                <polygon points="56,225 68,230 56,235" fill="#C084FC" />
 
-            <!-- Telemetry & Compliance Bottom Bar -->
-            <line x1="1" y1="642" x2="939" y2="642" stroke="rgba(215, 181, 109, 0.15)" stroke-width="1" />
-            <text x="35" y="668" fill="rgba(248, 249, 250, 0.85)" font-family="'Courier New', monospace"
-              font-size="10.5" letter-spacing="0.5">💻 AMBIENTE: LOCALHOST (ESTUDO)</text>
-            <text x="345" y="668" fill="rgba(248, 249, 250, 0.85)" font-family="'Courier New', monospace"
-              font-size="10.5" letter-spacing="0.5">🔒 CHAVE LOCAL: 100% CLIENT-SIDE</text>
-            <text x="685" y="668" fill="rgba(248, 249, 250, 0.85)" font-family="'Courier New', monospace"
-              font-size="10.5" letter-spacing="0.5">📚 ESCOPO: EDUCATIVO &amp; COMPLIANCE</text>
-          </svg>
+                <!-- Route 02: /models -->
+                <rect x="3" y="334" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(215, 181, 109, 0.5)"
+                  stroke-width="1" />
+                <text x="35" y="346.5" fill="#D7B56D" font-family="'Courier New', monospace" font-size="8.5"
+                  font-weight="bold" text-anchor="middle">/models</text>
+                <line x1="68" y1="358" x2="12" y2="358" stroke="#D7B56D" stroke-width="1.8" stroke-dasharray="3,2" />
+                <polygon points="14,353 2,358 14,363" fill="#D7B56D" />
+
+                <!-- Route 03: guardrails -->
+                <rect x="3" y="462" width="64" height="18" rx="4" fill="#070E1E" stroke="rgba(255, 183, 77, 0.5)"
+                  stroke-width="1" />
+                <text x="35" y="474.5" fill="#FFB74D" font-family="'Courier New', monospace" font-size="8.5"
+                  font-weight="bold" text-anchor="middle">guardrails</text>
+                <line x1="2" y1="486" x2="58" y2="486" stroke="#FFB74D" stroke-width="1.8" stroke-dasharray="3,2" />
+                <polygon points="56,481 68,486 56,491" fill="#FFB74D" />
+              </g>
+
+              <!-- Layer 03: AI Cloud Cognitive Tier (Google Gemini) -->
+              <g transform="translate(665, 68)">
+                <rect width="250" height="552" rx="8" fill="url(#svg-card-bg)" stroke="rgba(192, 132, 252, 0.45)"
+                  stroke-width="1.2" filter="url(#card-glow)" />
+
+                <!-- Card 03 Header -->
+                <rect x="16" y="16" width="38" height="38" rx="8" fill="rgba(192, 132, 252, 0.12)" stroke="#C084FC"
+                  stroke-width="1.2" />
+                <!-- Gemini Sparkle Vector Icon -->
+                <path
+                  d="M 35 23.5 C 35 30 30 35 23.5 35 C 30 35 35 40 35 46.5 C 35 40 40 35 46.5 35 C 40 35 35 30 35 23.5 Z"
+                  fill="#C084FC" />
+                <path d="M 44 22 C 44 24 42 26 40 26 C 42 26 44 28 44 30 C 44 28 46 26 48 26 C 46 26 44 24 44 22 Z"
+                  fill="rgba(192, 132, 252, 0.6)" />
+
+                <text x="64" y="28" fill="#C084FC" font-family="'Courier New', monospace" font-size="9.5"
+                  font-weight="bold" letter-spacing="1">CAMADA 03 • AI CLOUD</text>
+                <text x="64" y="48" fill="#F8F9FA" font-family="'Playfair Display', serif" font-size="16.5"
+                  font-weight="bold">Google Gemini</text>
+                <text x="16" y="74" fill="rgba(248, 249, 250, 0.6)" font-family="'Inter', sans-serif"
+                  font-size="11.5">Flash REST API de Baixa Latência</text>
+                <line x1="16" y1="88" x2="234" y2="88" stroke="rgba(192, 132, 252, 0.2)" stroke-width="1" />
+
+                <!-- Feature Set (Aligned Grid) -->
+                <g font-family="'Inter', sans-serif">
+                  <!-- Item 1 (Canvas Y=192) -->
+                  <circle cx="24" cy="124" r="3.5" fill="#C084FC" />
+                  <text x="36" y="128" fill="#F8F9FA" font-size="12.5" font-weight="600">Injeção Contextual
+                    50-30-20</text>
+                  <text x="36" y="145" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Métricas estruturadas no
+                    prompt</text>
+
+                  <!-- Item 2 (Canvas Y=256) -->
+                  <circle cx="24" cy="188" r="3.5" fill="#81C784" />
+                  <text x="36" y="192" fill="#81C784" font-size="12.5" font-weight="600">Guardrails CVM &amp; ANBIMA
+                    🛡️</text>
+                  <text x="36" y="209" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Bloqueio de recomendação de
+                    ativos</text>
+
+                  <!-- Item 3 (Canvas Y=320) -->
+                  <circle cx="24" cy="252" r="3.5" fill="#C084FC" />
+                  <text x="36" y="256" fill="#F8F9FA" font-size="12.5" font-weight="600">Recusa Categórica
+                    Didática</text>
+                  <text x="36" y="273" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Foco em organização
+                    orçamentária</text>
+
+                  <!-- Item 4 (Canvas Y=384) -->
+                  <circle cx="24" cy="316" r="3.5" fill="#FFB74D" />
+                  <text x="36" y="320" fill="#FFB74D" font-size="12.5" font-weight="600">Safety Card &amp;
+                    Disclaimer</text>
+                  <text x="36" y="337" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Aviso fiduciário
+                    regulatório</text>
+
+                  <!-- Item 5 (Canvas Y=448) -->
+                  <circle cx="24" cy="380" r="3.5" fill="#C084FC" />
+                  <text x="36" y="384" fill="#F8F9FA" font-size="12.5" font-weight="600">Respostas Formatadas</text>
+                  <text x="36" y="401" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Markdown limpo e legível</text>
+
+                  <!-- Item 6 (Canvas Y=512) -->
+                  <circle cx="24" cy="444" r="3.5" fill="#C084FC" />
+                  <text x="36" y="448" fill="#F8F9FA" font-size="12.5" font-weight="600">Privacidade &amp;
+                    Stateless</text>
+                  <text x="36" y="465" fill="rgba(248, 249, 250, 0.65)" font-size="10.5">Zero retenção de dados
+                    sensíveis</text>
+                </g>
+
+                <!-- Card 03 Model Badge -->
+                <rect x="16" y="506" width="218" height="30" rx="6" fill="rgba(192, 132, 252, 0.08)"
+                  stroke="rgba(192, 132, 252, 0.3)" stroke-width="1" />
+                <text x="125" y="525" fill="#C084FC" font-family="'Courier New', monospace" font-size="10"
+                  font-weight="bold" text-anchor="middle">API: GEMINI 2.0 FLASH</text>
+              </g>
+
+              <!-- Telemetry & Compliance Bottom Bar -->
+              <line x1="1" y1="642" x2="939" y2="642" stroke="rgba(215, 181, 109, 0.15)" stroke-width="1" />
+              <text x="35" y="668" fill="rgba(248, 249, 250, 0.85)" font-family="'Courier New', monospace"
+                font-size="10.5" letter-spacing="0.5">💻 AMBIENTE: LOCALHOST (ESTUDO)</text>
+              <text x="345" y="668" fill="rgba(248, 249, 250, 0.85)" font-family="'Courier New', monospace"
+                font-size="10.5" letter-spacing="0.5">🔒 CHAVE LOCAL: 100% CLIENT-SIDE</text>
+              <text x="685" y="668" fill="rgba(248, 249, 250, 0.85)" font-family="'Courier New', monospace"
+                font-size="10.5" letter-spacing="0.5">📚 ESCOPO: EDUCATIVO &amp; COMPLIANCE</text>
+            </svg>
           </div>
         </div>
       </section>
@@ -1262,7 +1335,8 @@ Reserva de Emergência : <span class="output-highlight">R$ 12.500,00</span> (Cob
             <span>>_ Test Suite // tests/eval_cases.json — Validação de Homologação</span>
             <span style="color:rgba(215,181,109,0.5)">[ 5/5 Aprovados ]</span>
           </div>
-          <pre class="terminal-body">> pytest tests/ -v
+          <pre
+            class="terminal-body">> pytest tests/ -v
 ============================== test session starts ==============================
 tests/test_eval_suite.py::test_tc01_metrica_necessidades <span class="output-success">PASSED [ 20%]</span>
 tests/test_eval_suite.py::test_tc02_cobertura_reserva    <span class="output-success">PASSED [ 40%]</span>
@@ -1293,13 +1367,13 @@ tests/test_eval_suite.py::test_tc05_fora_de_escopo_geral <span class="output-suc
             Repositório GitHub
           </a>
 
-          <a href="index.html#projetos"
-            class="case-cta-btn case-cta-btn--secondary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            Voltar aos Projetos
+          <a href="index.html#projetos" class="case-cta-btn case-cta-btn--secondary">
+              <svg class="cta-back-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+                aria-hidden="true">
+                <path
+                  d="M 13.793 3.493 A 1 1 0 0 1 15.207 4.907 L 9.35 10.2 L 21.5 10.2 A 1 1 0 0 1 21.5 12.2 L 9.35 12.2 L 15.207 17.493 A 1 1 0 0 1 13.793 18.907 L 6.793 11.907 A 1 1 0 0 1 6.793 10.493 Z" />
+              </svg>
+              Voltar aos Projetos
           </a>
         </div>
       </div>
