@@ -1073,6 +1073,255 @@
         opacity: 0;
       }
     }
+
+    /* ── Contact Submit Button & Paper Plane Flight Animations ───── */
+    .btn.btn-send-msg .btn-send-plane-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease;
+      will-change: transform, opacity;
+    }
+
+    .btn.btn-send-msg .btn-send-plane {
+      overflow: visible;
+      transform: none;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.25));
+      transition: filter 0.4s ease;
+    }
+
+    /* Neutralize generic .btn:hover svg horizontal slide from components.css */
+    .btn.btn-send-msg:hover .btn-send-plane {
+      transform: none;
+      filter: drop-shadow(-3px 4px 7px rgba(179, 229, 252, 0.52));
+    }
+
+    .btn.btn-send-msg .plane-craft {
+      transform-origin: 13px 11px;
+      animation: planeIdleGlide 4.2s ease-in-out infinite;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .btn.btn-send-msg .plane-wing {
+      fill: rgba(255, 255, 255, 0.14);
+      transition: fill 0.35s ease;
+    }
+
+    .btn.btn-send-msg .plane-wind {
+      stroke-width: 1.45;
+      stroke-dasharray: 5 14;
+      stroke-dashoffset: 10;
+      opacity: 0;
+    }
+
+    /* Hover: smooth additive diagonal climb + aerodynamic slipstream trails */
+    .btn.btn-send-msg:hover .btn-send-plane-wrap {
+      transform: translate3d(4.5px, -3.5px, 0) scale(1.08);
+    }
+
+    .btn.btn-send-msg:hover .plane-wing {
+      fill: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn.btn-send-msg:hover .plane-wind--1 {
+      animation: planeSlipstream 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.05s infinite;
+    }
+
+    .btn.btn-send-msg:hover .plane-wind--2 {
+      animation: planeSlipstream 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.32s infinite;
+    }
+
+    /* Error: damped exponential shake + plane headwind turbulence (stays visible) */
+    .btn.btn-send-msg.is-error {
+      background: linear-gradient(135deg, #c62828 0%, #ef5350 100%);
+      box-shadow: 0 0 22px rgba(239, 83, 80, 0.42);
+      animation: btnErrorDampedShake 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .btn.btn-send-msg.is-error .btn-send-plane-wrap {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .btn.btn-send-msg.is-error .plane-craft {
+      animation: planeHeadwindAbort 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .btn.btn-send-msg.is-error .plane-wind {
+      animation: none;
+      opacity: 0;
+    }
+
+    /* Sending: steady cruise climb + rapid slipstream trails */
+    .btn.btn-send-msg.is-sending .btn-send-plane-wrap {
+      transform: translate3d(5px, -4px, 0) scale(1.06);
+    }
+
+    .btn.btn-send-msg.is-sending .plane-craft {
+      animation: planeCruiseTrim 0.9s ease-in-out infinite;
+    }
+
+    .btn.btn-send-msg.is-sending .plane-wind--1 {
+      animation: planeSlipstream 0.55s linear 0s infinite;
+    }
+
+    .btn.btn-send-msg.is-sending .plane-wind--2 {
+      animation: planeSlipstream 0.55s linear 0.22s infinite;
+    }
+
+    /* Success: anticipation pullback + accelerating northeast takeoff arc */
+    .btn.btn-send-msg.is-success {
+      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+      box-shadow: 0 0 24px rgba(46, 125, 50, 0.45);
+    }
+
+    .btn.btn-send-msg.is-success .btn-send-plane-wrap {
+      animation: planeTakeoffArc 0.86s cubic-bezier(0.32, 0, 0.22, 1) forwards;
+    }
+
+    .btn.btn-send-msg.is-success .plane-craft {
+      animation: none;
+    }
+
+    .btn.btn-send-msg.is-success .plane-wind--1 {
+      animation: planeSlipstream 0.45s ease-out 0.14s 1 forwards;
+    }
+
+    .btn.btn-send-msg.is-success .plane-wind--2 {
+      animation: planeSlipstream 0.45s ease-out 0.24s 1 forwards;
+    }
+
+    @keyframes planeIdleGlide {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+
+      30% {
+        transform: translate3d(1.1px, -1.2px, 0) rotate(-2deg);
+      }
+
+      65% {
+        transform: translate3d(-0.5px, -0.4px, 0) rotate(1.2deg);
+      }
+    }
+
+    @keyframes planeSlipstream {
+      0% {
+        stroke-dashoffset: 10;
+        opacity: 0;
+      }
+
+      25% {
+        opacity: 0.78;
+      }
+
+      75% {
+        opacity: 0.45;
+      }
+
+      100% {
+        stroke-dashoffset: -12;
+        opacity: 0;
+      }
+    }
+
+    @keyframes btnErrorDampedShake {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      16% {
+        transform: translateX(-5px);
+      }
+
+      34% {
+        transform: translateX(4px);
+      }
+
+      52% {
+        transform: translateX(-2.5px);
+      }
+
+      70% {
+        transform: translateX(1.5px);
+      }
+
+      86% {
+        transform: translateX(-0.5px);
+      }
+    }
+
+    @keyframes planeHeadwindAbort {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+
+      20% {
+        transform: translate3d(-2px, 1.5px, 0) rotate(8deg);
+      }
+
+      46% {
+        transform: translate3d(1.5px, -1px, 0) rotate(-5deg);
+      }
+
+      72% {
+        transform: translate3d(-0.8px, 0.5px, 0) rotate(2.5deg);
+      }
+    }
+
+    @keyframes planeCruiseTrim {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) rotate(-4deg);
+      }
+
+      50% {
+        transform: translate3d(1.2px, -1px, 0) rotate(-6.5deg);
+      }
+    }
+
+    @keyframes planeTakeoffArc {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+
+      22% {
+        transform: translate3d(-3.5px, 2.5px, 0) rotate(7deg) scale(0.94);
+        opacity: 1;
+      }
+
+      55% {
+        transform: translate3d(14px, -13px, 0) rotate(-8deg) scale(1.04);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate3d(46px, -38px, 0) rotate(-14deg) scale(0.72);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn.btn-send-msg .plane-craft,
+      .btn.btn-send-msg .plane-wind,
+      .btn.btn-send-msg.is-error,
+      .btn.btn-send-msg.is-error .plane-craft,
+      .btn.btn-send-msg.is-sending .plane-craft,
+      .btn.btn-send-msg.is-success .btn-send-plane-wrap {
+        animation: none !important;
+      }
+
+      .btn.btn-send-msg .btn-send-plane-wrap {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -2985,12 +3234,22 @@
                   <textarea autocomplete="off" class="form-textarea form-input-msg" id="form-msg" name="message"
                     placeholder="Conte sobre seu projeto ou desafio…" required="" rows="5"></textarea>
                 </div>
-                <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;"
+                <button class="btn btn-primary btn-send-msg" style="width:100%; justify-content:center; margin-top:0.5rem;"
                   type="submit">
-                  Enviar mensagem
-                  <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16">
-                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
-                  </svg>
+                  <span class="btn-send-label">Enviar mensagem</span>
+                  <span class="btn-send-plane-wrap" aria-hidden="true">
+                    <svg class="btn-send-plane" fill="none" height="18" width="18" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <g class="plane-trails">
+                        <line class="plane-wind plane-wind--1" x1="7.5" y1="15.5" x2="2" y2="21" pathLength="10"></line>
+                        <line class="plane-wind plane-wind--2" x1="10.5" y1="18.5" x2="6.5" y2="22.5" pathLength="10"></line>
+                      </g>
+                      <g class="plane-craft">
+                        <path class="plane-wing" d="M22 2L15 21L11 13L3 9L22 2Z"></path>
+                        <path class="plane-crease" d="M22 2L11 13"></path>
+                      </g>
+                    </svg>
+                  </span>
                 </button>
               </form>
             </div>
@@ -3142,12 +3401,22 @@
                 <textarea autocomplete="off" class="form-textarea form-input-msg" id="form-msg-mobile" name="message"
                   placeholder="Conte sobre seu projeto ou desafio…" required="" rows="5"></textarea>
               </div>
-              <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;"
+              <button class="btn btn-primary btn-send-msg" style="width:100%; justify-content:center; margin-top:0.5rem;"
                 type="submit">
-                Enviar mensagem
-                <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16">
-                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
-                </svg>
+                <span class="btn-send-label">Enviar mensagem</span>
+                <span class="btn-send-plane-wrap" aria-hidden="true">
+                  <svg class="btn-send-plane" fill="none" height="18" width="18" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <g class="plane-trails">
+                      <line class="plane-wind plane-wind--1" x1="7.5" y1="15.5" x2="2" y2="21" pathLength="10"></line>
+                      <line class="plane-wind plane-wind--2" x1="10.5" y1="18.5" x2="6.5" y2="22.5" pathLength="10"></line>
+                    </g>
+                    <g class="plane-craft">
+                      <path class="plane-wing" d="M22 2L15 21L11 13L3 9L22 2Z"></path>
+                      <path class="plane-crease" d="M22 2L11 13"></path>
+                    </g>
+                  </svg>
+                </span>
               </button>
             </form>
           </div>
