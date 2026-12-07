@@ -378,10 +378,38 @@ function initContactForm() {
   if (forms.length === 0) return;
 
   forms.forEach(form => {
+    const btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+
+    const labelEl = btn.querySelector('.btn-send-label');
+    const defaultLabel = (labelEl ? labelEl.textContent : btn.textContent).trim();
+    let resetTimer = null;
+
+    const setButtonState = (state, text) => {
+      if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+      }
+
+      btn.classList.remove('is-error', 'is-sending', 'is-success');
+
+      if (state === 'is-error') {
+        void btn.offsetWidth; // Restart shake animation on repeated clicks
+      }
+
+      if (state) {
+        btn.classList.add(state);
+      }
+
+      if (labelEl) {
+        labelEl.textContent = text;
+      } else {
+        btn.textContent = text;
+      }
+    };
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      if (!btn) return;
 
       const nameInput = form.querySelector('.form-input-name');
       const emailInput = form.querySelector('.form-input-email');
@@ -424,13 +452,7 @@ function initContactForm() {
       }
 
       if (hasError) {
-        const origText = btn.textContent;
-        const origBg = btn.style.background;
-        const origBoxShadow = btn.style.boxShadow;
-
-        btn.textContent = errorMsg;
-        btn.style.background = 'linear-gradient(135deg, #d32f2f 0%, #ef5350 100%)';
-        btn.style.boxShadow = '0 0 20px rgba(239, 83, 80, 0.4)';
+        setButtonState('is-error', errorMsg);
 
         const clearError = (el) => {
           el.addEventListener('input', function handler() {
@@ -442,17 +464,14 @@ function initContactForm() {
           if (input.classList.contains('input-error')) clearError(input);
         });
 
-        setTimeout(() => {
-          btn.textContent = origText;
-          btn.style.background = origBg;
-          btn.style.boxShadow = origBoxShadow;
+        resetTimer = setTimeout(() => {
+          setButtonState(null, defaultLabel);
         }, 3000);
         return;
       }
 
       /* Web3Forms API submission payload */
-      const orig = btn.textContent;
-      btn.textContent = 'Enviando...';
+      setButtonState('is-sending', 'Enviando...');
       btn.disabled = true;
 
       const formData = new FormData();
@@ -473,23 +492,23 @@ function initContactForm() {
         const result = await response.json();
 
         if (response.ok && result.success) {
-          btn.textContent = 'Mensagem enviada ✓';
-          setTimeout(() => {
-            btn.textContent = orig;
+          setButtonState('is-success', 'Mensagem enviada ✓');
+          resetTimer = setTimeout(() => {
+            setButtonState(null, defaultLabel);
             btn.disabled = false;
             form.reset();
           }, 3500);
         } else {
-          btn.textContent = 'Erro ao enviar. Tente novamente.';
-          setTimeout(() => {
-            btn.textContent = orig;
+          setButtonState('is-error', 'Erro ao enviar. Tente novamente.');
+          resetTimer = setTimeout(() => {
+            setButtonState(null, defaultLabel);
             btn.disabled = false;
           }, 3500);
         }
       } catch (error) {
-        btn.textContent = 'Erro de conexão.';
-        setTimeout(() => {
-          btn.textContent = orig;
+        setButtonState('is-error', 'Erro de conexão.');
+        resetTimer = setTimeout(() => {
+          setButtonState(null, defaultLabel);
           btn.disabled = false;
         }, 3500);
       }
