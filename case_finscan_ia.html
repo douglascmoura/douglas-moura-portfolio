@@ -477,6 +477,82 @@
       box-shadow: 0 0 30px rgba(215, 181, 109, 0.4), 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
+    /* Premium GitHub Octocat Animation (Subtle Idle Float + Tail Wave & Elastic Lift on Hover) */
+    .case-cta-btn--primary .cta-gh-icon {
+      overflow: visible;
+      filter: drop-shadow(0 0 6px rgba(215, 181, 109, 0.38));
+      transition:
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.35s ease;
+      animation: ctaGhIdleFloat 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .case-cta-btn--primary .cta-gh-tail {
+      transform-origin: 9px 19px;
+      animation: ctaGhTailIdle 3.6s ease-in-out infinite;
+    }
+
+    .case-cta-btn--primary:hover .cta-gh-icon {
+      animation: none;
+      transform: translateY(-2px) scale(1.1);
+      filter: drop-shadow(0 2px 4px rgba(10, 20, 40, 0.24));
+    }
+
+    .case-cta-btn--primary:hover .cta-gh-tail {
+      animation: ctaGhTailWave 0.65s ease-in-out infinite;
+    }
+
+    @keyframes ctaGhIdleFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-1.25px);
+      }
+    }
+
+    @keyframes ctaGhTailIdle {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      50% {
+        transform: rotate(-7deg);
+      }
+    }
+
+    @keyframes ctaGhTailWave {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(-16deg);
+      }
+
+      75% {
+        transform: rotate(9deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .case-cta-btn--primary .cta-gh-icon,
+      .case-cta-btn--primary .cta-gh-tail,
+      .case-cta-btn--primary:hover .cta-gh-tail {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
     .case-cta-btn--secondary {
       background: transparent;
       border: 1px solid rgba(248, 249, 250, 0.3);
@@ -1359,21 +1435,23 @@ tests/test_eval_suite.py::test_tc05_fora_de_escopo_geral <span class="output-suc
         <div style="display:flex; gap:1.5rem; justify-content:center; flex-wrap: wrap;">
           <a href="https://github.com/douglascmoura/finscan-ia" target="_blank" rel="noopener noreferrer"
             class="case-cta-btn case-cta-btn--primary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-              </path>
-            </svg>
-            Repositório GitHub
+                <svg class="cta-gh-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path class="cta-gh-tail" d="M9 19c-5 1.5-5-2.5-7-3"></path>
+                  <path class="cta-gh-body"
+                    d="M16 22v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                  </path>
+                </svg>
+                Repositório GitHub
           </a>
 
           <a href="index.html#projetos" class="case-cta-btn case-cta-btn--secondary">
-              <svg class="cta-back-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
-                aria-hidden="true">
-                <path
-                  d="M 13.793 3.493 A 1 1 0 0 1 15.207 4.907 L 9.35 10.2 L 21.5 10.2 A 1 1 0 0 1 21.5 12.2 L 9.35 12.2 L 15.207 17.493 A 1 1 0 0 1 13.793 18.907 L 6.793 11.907 A 1 1 0 0 1 6.793 10.493 Z" />
-              </svg>
-              Voltar aos Projetos
+            <svg class="cta-back-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+              aria-hidden="true">
+              <path
+                d="M 13.793 3.493 A 1 1 0 0 1 15.207 4.907 L 9.35 10.2 L 21.5 10.2 A 1 1 0 0 1 21.5 12.2 L 9.35 12.2 L 15.207 17.493 A 1 1 0 0 1 13.793 18.907 L 6.793 11.907 A 1 1 0 0 1 6.793 10.493 Z" />
+            </svg>
+            Voltar aos Projetos
           </a>
         </div>
       </div>
